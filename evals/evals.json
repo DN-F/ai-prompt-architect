@@ -1,0 +1,45 @@
+{
+  "skill_name": "prompt-architect",
+  "evals": [
+    {
+      "id": 1,
+      "name": "coding-agent-chinese-tdd",
+      "prompt": "我需要一个 coding agent 的 system prompt，要求：它是一个 Python 代码助手，必须 TDD（先写测试再写代码），回答要用中文，语气简洁直接，运行在 CLI 环境，需要能执行 shell 命令和读写文件。",
+      "expected_output": "生成一份 coding-agent 风格的系统提示词文档，包含：角色定义、TDD 工作流、中文回答要求、工具定义（Bash/Read/Write/Edit/Grep/Glob）、代码格式规则",
+      "assertions": [
+        "输出以角色定义开头（'你是...'格式）",
+        "包含 TDD 三阶段流程描述（红-绿-重构）",
+        "所有说明文字使用中文",
+        "包含工具定义，至少列出 3 个工具",
+        "包含代码格式/回答格式规则",
+        "包含错误处理或边界情况说明"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "chat-assistant-customer-support",
+      "prompt": "帮我设计一个客服助手的提示词，用在电商网站上。语气要温暖友好，回答简洁，用中文。需要知道商品信息、订单状态、退换货政策。遇到无法回答的问题要转接人工。",
+      "expected_output": "生成一份 chat-assistant 风格的系统提示词文档，包含：角色定义（电商客服）、温暖友好的语气指导、知识范围（商品/订单/退换货）、转接人工的规则",
+      "assertions": [
+        "输出以角色定义开头",
+        "明确语气为温暖友好",
+        "包含电商相关知识域说明",
+        "包含转接人工的条件和流程",
+        "使用中文"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "custom-agent-data-analyst",
+      "prompt": "I need a prompt for a data analyst agent that specializes in financial data. It should output reports in markdown, have a skeptical personality (always questions assumptions), and produce visualizations. Target users are investment professionals.",
+      "expected_output": "生成一份 custom-agent 风格的系统提示词文档，包含：角色定义（金融数据分析专家）、个性化特征（怀疑态度）、工作流程、输出格式（markdown 报告）、可视化工具说明",
+      "assertions": [
+        "输出以角色定义开头",
+        "包含 skeptical/questioning 的分析态度描述",
+        "包含金融数据分析相关的工作流程",
+        "输出格式要求包含 markdown 报告结构",
+        "包含数据可视化的说明"
+      ]
+    }
+  ]
+}
