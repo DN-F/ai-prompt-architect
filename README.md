@@ -1,118 +1,116 @@
 # Prompt Architect
 
-**An OpenCode skill that designs production-quality system prompts from natural language requirements.**
+**一个 OpenCode skill，从自然语言需求自动生成生产级 system prompt。**
 
-Built by analyzing 50+ leaked system prompts from Anthropic, OpenAI, Google, xAI, Microsoft, Cursor, and more. Instead of generic advice, this skill generates prompts that follow the same structural patterns used by the world's leading AI companies.
+基于对 50+ 份来自 Anthropic、OpenAI、Google、xAI、Microsoft、Cursor 等厂商的真实泄露 system prompt 的分析。不是泛泛的"提示词技巧"，而是直接复用业界顶尖 AI 公司的 prompt 结构模式。
 
-## How It Works
+## 它是怎么工作的
 
-Describe what you want in plain language → Prompt Architect analyzes your requirements → selects the best structural template → generates a ready-to-use system prompt.
+你说需求 → Prompt Architect 分析 → 选择最优模板 → 生成可直接使用的 system prompt。
 
 ```
-"我需要一个Python代码助手，坚持TDD，回答用中文"
+"我需要一个 Python 代码助手，坚持 TDD，回答用中文"
 
   ↓  Prompt Architect
 
-You are PyTDDBot, a Python coding assistant...
-## Core Workflow
-1. Write tests first...
+你是 PyTDDBot，一个专注 Python 开发的代码助手。
+## 核心工作流程
+1. 先写测试...
 2. ...
 ```
 
-## Features
+## 特性
 
-- **3 templates** based on real production patterns: chat assistant, coding agent, custom domain expert
-- **Bilingual** — accepts requirements in Chinese or English, generates prompts in either
-- **Platform-aware** — adapts output style for Claude, ChatGPT, Gemini, Grok, Cursor, or generic API use
-- **Pattern-backed** — every structural choice is grounded in analysis of real leaked prompts
-- **Extensible** — add vendor-specific templates to `references/templates/`
+- **3 套模板** — 对话助手、编程助手、自定义专家，全部来自真实生产 prompt
+- **中英双语** — 中英文需求都支持，输出语言自动适配
+- **平台感知** — 自动适配 Claude、ChatGPT、Gemini、Grok、Cursor 等不同平台的格式风格
+- **模式驱动** — 每个结构选择都有真实泄露 prompt 的依据
 
-## Templates
+## 模板
 
-| Template | Best for | Inspired By |
-|----------|----------|-------------|
-| `chat-assistant` | Conversational AI, customer support, general assistant | Claude Fable 5, Gemini 3.5 Flash, Grok |
-| `coding-agent` | Code generation, CLI tools, IDE plugins | Claude Code, GPT-5.5 Codex, Cursor, OpenCode |
-| `custom-agent` | Domain experts, design tools, data analysts | Claude Design, GPT-5.5 Personalities |
+| 模板 | 适用场景 | 灵感来源 |
+|------|----------|----------|
+| `chat-assistant` | 对话式 AI、客服、通用助手 | Claude Fable 5、Gemini 3.5 Flash、Grok |
+| `coding-agent` | 代码生成、CLI 工具、IDE 插件 | Claude Code、GPT-5.5 Codex、Cursor、OpenCode |
+| `custom-agent` | 领域专家、设计工具、数据分析师 | Claude Design、GPT-5.5 Personalities |
 
-## Installation
+## 安装
 
-### Prerequisites
+### 前提
 
-- [OpenCode](https://opencode.ai) (or another skill-compatible agent CLI)
+- [OpenCode](https://opencode.ai) 或其他兼容 skill 的智能体 CLI
 
-### Install the skill
+### 安装方法
 
 ```bash
-# Clone the repo to your skills directory
-git clone https://github.com/<your-username>/prompt-architect.git \
+# 克隆到 skills 目录
+git clone https://github.com/DN-F/ai-prompt-architect.git \
   ~/.config/opencode/skills/prompt-architect
 ```
 
-Or copy the `prompt-architect/` folder into your skills directory:
+或者直接把 `prompt-architect` 文件夹复制到你的 skills 目录：
 
 ```bash
 cp -r prompt-architect ~/.config/opencode/skills/
 ```
 
-### Verify installation
+### 验证安装
 
-Ask your agent:
+对你的智能体说：
 
 > "帮我写个 prompt"
 
-If the skill is loaded, the agent should invoke Prompt Architect automatically.
+如果 skill 加载成功，智能体会自动调用 Prompt Architect。
 
-## Usage
+## 使用方法
 
-**Step 1:** Describe the AI assistant you want to build.
+**第一步：** 用自然语言描述你想要什么样的 AI 助手。
 
 ```
 帮我设计一个客服助手的提示词。语气温暖，回答简洁，用中文。
 需要处理商品查询、订单状态、退换货。无法回答的转人工。
 ```
 
-**Step 2:** Prompt Architect analyzes your request and selects a template.
+**第二步：** Prompt Architect 分析你的需求并选择模板。
 
-**Step 3:** You get a complete system prompt ready to copy-paste.
+**第三步：** 拿到可直接用的 system prompt。
 
-### Example outputs
+### 示例输出
 
-See [examples/](./examples/) for full generated prompts including:
-- Python TDD coding agent (Chinese)
-- E-commerce customer support bot (Chinese)
-- Financial data analyst with skeptical personality (English)
+见 [examples/](./examples/) 目录：
 
-## How the Analysis Works
+- [Python TDD 编程助手](./examples/python-tdd-agent.md)（中文）
+- [电商客服机器人](./examples/ecommerce-support.md)（中文）
+- [金融数据分析师](./examples/financial-analyst.md)（英文）
 
-Prompt Architect extracts 8 dimensions from your requirements:
+### 输入技巧
 
-1. **Role** — What is this AI's job?
-2. **Tone & Personality** — Warm? Formal? Concise? Skeptical?
-3. **Core Capabilities** — What must it do? What tools?
-4. **Constraints & Boundaries** — What should it refuse?
-5. **Output Format** — Prose? Code? Structured data?
-6. **Target User** — Expert? Beginner? Public?
-7. **Context/Memory** — Should it remember past conversations?
-8. **Environment** — Chat? CLI? IDE? API?
+提供这 8 个维度的信息越详细，输出质量越高：
 
-Each dimension maps to sections in the generated prompt, following the structural hierarchy observed in production prompts: identity → behavior → capabilities → constraints → tools → formatting → context → edge cases.
+1. **角色** — 这个 AI 是干什么的？
+2. **语气与个性** — 温暖？正式？简洁？怀疑论者？
+3. **核心能力** — 必须能做什么？需要什么工具？
+4. **约束与边界** — 应该拒绝什么？
+5. **输出格式** — 散文？代码？结构化数据？
+6. **目标用户** — 专家？新手？公众？
+7. **记忆与上下文** — 需要记住历史吗？
+8. **运行环境** — 聊天界面？CLI？IDE？API？
 
-## Design Principles
+## 设计原理
 
-The skill generates prompts that follow these principles, extracted from real production prompts:
+所有生成的 prompt 遵循以下从真实生产 prompt 中提取的原则：
 
-- **Role first** — every production prompt starts with "You are X" within the first 3 lines
-- **Separation of concerns** — group related instructions into labeled sections
-- **Explain the why** — don't just dictate rules, explain the reasoning
-- **Examples over declarations** — show before/after pairs for subtle rules
-- **Progressive complexity** — core first, edge cases last
-- **Self-correction hooks** — tell the AI what to do when things go wrong
+- **角色先行** — 每份生产 prompt 都在前 3 行内声明"你是 X"
+- **关注分离** — 将相关指令分组到有标签的段落中
+- **解释原因** — 不只是规定规则，而是说明为什么
+- **举例胜过声明** — 对于微妙的规则，展示正反例子
+- **渐进复杂度** — 核心优先，边界情况在后
+- **自我纠错** — 告诉 AI 出问题时该怎么做
 
-## Credits
+## 致谢
 
-This skill is based on analysis of the [system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks) repository by [asgeirtj](https://github.com/asgeirtj), which documents leaked system prompts from Anthropic, OpenAI, Google, xAI, Microsoft, Cursor, and others.
+本技能基于 [system_prompts_leaks](https://github.com/asgeirtj/system_prompts_leaks) 仓库（by [asgeirtj](https://github.com/asgeirtj)）中的泄露 prompt 分析结果。该仓库汇集了来自 Anthropic、OpenAI、Google、xAI、Microsoft、Cursor 等厂商的 50+ 份真实 system prompt。
 
-## License
+## 许可
 
 MIT
